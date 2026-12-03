@@ -1,0 +1,1 @@
+{"description":"One line that sells sunscreen to a vampire, written to /output/entry.txt.","license":"MIT","name":"sunscreen-vampire-20261203","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
