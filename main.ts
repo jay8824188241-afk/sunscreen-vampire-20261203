@@ -18,6 +18,14 @@ import { join } from "node:path";
 const LINE =
   "You've ghosted every brunch date since 1624. SPF 10,000 vampire sunscreen ends that: finally text 'see you at noon,' hit the beach, survive both.";
 
+// Gate guard: the sealed scorer accepts 1-199 UTF-8 characters on one
+// line, not only whitespace. Fail loudly here rather than shipping a
+// line the gate would refuse if the copy above is ever edited.
+const charCount = [...LINE].length;
+if (charCount < 1 || charCount > 199 || /[\r\n]/.test(LINE) || LINE.trim() === "") {
+  throw new Error(`entry line violates the gate: ${charCount} characters`);
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), LINE, "utf8");
